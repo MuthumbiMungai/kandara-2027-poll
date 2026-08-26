@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kd-bg: #F7F5F0;
+  --kd-ink: #1A1A18;
+  --kd-black: #16140F;
+  --kd-red: #A31621;
+  --kd-green: #0B6E4F;
+  --kd-gold: #C89B3C;
+  --kd-line: #DCD7C9;
+  --kd-card: #FFFFFF;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--kd-bg);
+  color: var(--kd-ink);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--kd-line) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.font-display {
+  font-family: "Iowan Old Style", "Georgia", "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-tag {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.spear-divider {
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kd-black) 0px,
+    var(--kd-black) 6px,
+    var(--kd-red) 6px,
+    var(--kd-red) 12px,
+    var(--kd-green) 12px,
+    var(--kd-green) 18px
+  );
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar-fill {
+    animation: growBar 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes growBar {
+  from { width: 0%; }
+}
+
+.option-card {
+  transition: border-color 160ms ease, background-color 160ms ease, transform 120ms ease;
+}
+.option-card:active {
+  transform: scale(0.98);
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid var(--kd-gold);
+  outline-offset: 2px;
+}
